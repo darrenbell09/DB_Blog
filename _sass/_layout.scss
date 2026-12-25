@@ -112,7 +112,8 @@
   padding: 0;
   margin: 0;
 
-  @media (max-width: $bp-md) { display: none; }
+  // Keep 5 short nav links inline at tablet (768px); hamburger below
+  @media (max-width: 767px) { display: none; }
 
   a {
     display: block;
@@ -156,7 +157,7 @@
   cursor: pointer;
   padding: 0;
 
-  @media (max-width: $bp-md) { display: flex; }
+  @media (max-width: 767px) { display: flex; }
 
   span {
     display: block;
@@ -323,6 +324,7 @@
     color: $text-secondary;
     max-width: 37.5rem;
     margin-bottom: 0;
+    text-align: left;
   }
 }
 

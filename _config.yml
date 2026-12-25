@@ -4,11 +4,10 @@
 
 # Core Identity
 title: Darren Bell
-tagline: IT Director · Microsoft 365 & Azure · Healthcare IT
+tagline: IT Director
 description: >-
-  Practical insights on cloud architecture, Microsoft 365, IT leadership,
-  and building secure, cost-efficient technology operations in regulated environments—
-  written by a practitioner who has done it.
+  Practical writing on Microsoft 365, Azure, AI & automation, and the
+  open-source IT tools I build — from an IT director doing the work.
 
 # Author
 author:
@@ -23,6 +22,7 @@ author:
   location: Baton Rouge, Louisiana
   email: ""
   linkedin: "https://www.linkedin.com/in/belldarren/"
+  github: "https://github.com/darrenbell09"
 
 # URLs — adjust baseurl if you move to a custom domain or username repo
 url: "https://darrenbell.net"

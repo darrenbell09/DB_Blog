@@ -32,14 +32,22 @@
 // =============================================================================
 
 .hero {
-  min-height: 80vh;
-  display: flex;
-  align-items: center;
+  // Natural height — no viewport lock so "On the Record" stays above the fold
+  display: block;
   background: $gradient-hero-bg;
   padding-top: $nav-height;
+  border-bottom: 0.0625rem solid $border;
 
   &__inner {
-    padding: $sp-20 0;
+    padding: 4.5rem 0 3.5rem; // ~72px / ~56px at 16px root
+
+    @media (max-width: $bp-md) {
+      padding: 3rem 0 2.5rem;
+    }
+
+    @media (max-width: $bp-sm) {
+      padding: 2.25rem 0 2rem;
+    }
   }
 
   &__eyebrow {
@@ -48,20 +56,25 @@
     font-weight: $fw-semibold;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: $text-muted;
+    // Match About's effective eyebrow (about-hero p uses $text-secondary)
+    color: $text-secondary;
     margin-bottom: $sp-5;
 
     .dot { display: none; }
   }
 
   &__title {
-    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-size: clamp(2rem, 5.5vw, 3.75rem);
     font-weight: $fw-extrabold;
-    line-height: 1.1;
+    line-height: 1.12;
     letter-spacing: -0.03em;
     color: $text-primary;
     margin-bottom: $sp-6;
-    max-width: 50rem;
+    max-width: 40rem;
+    hyphens: none;
+    -webkit-hyphens: none;
+    overflow-wrap: normal;
+    word-break: normal;
 
     .gradient-text {
       color: $text-primary;
@@ -73,36 +86,121 @@
     color: $text-secondary;
     max-width: 37.5rem;
     line-height: 1.75;
-    margin-bottom: $sp-10;
+    margin-bottom: $sp-8;
   }
 
   &__cta {
     display: flex;
-    flex-wrap: wrap;
-    gap: $sp-4;
-    margin-bottom: $sp-16;
+    flex-wrap: nowrap;
+    gap: $sp-3;
+    margin-bottom: $sp-8;
+
+    .btn {
+      flex: 1 1 0;
+      justify-content: center;
+      text-align: center;
+      min-width: 0;
+    }
+
+    @media (min-width: $bp-sm) {
+      flex-wrap: wrap;
+      gap: $sp-4;
+
+      .btn {
+        flex: 0 0 auto;
+      }
+    }
   }
 
   &__badges {
     display: flex;
-    flex-wrap: wrap;
-    gap: $sp-3;
+    flex-wrap: nowrap;
+    gap: $sp-2;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin: 0 (-$sp-4);
+    padding: 0 $sp-4 0.25rem;
+
+    &::-webkit-scrollbar { display: none; }
+
+    @media (min-width: $bp-md) {
+      flex-wrap: wrap;
+      overflow: visible;
+      margin: 0;
+      padding: 0;
+      gap: $sp-3;
+    }
   }
 
   &__badge {
     display: inline-flex;
     align-items: center;
     gap: $sp-2;
-    padding: $sp-2 $sp-4;
+    padding: 0.5rem 0.875rem;
+    min-height: 2.25rem;
     border-radius: $radius-full;
     font-size: $fs-xs;
     font-weight: $fw-semibold;
     border: 0.0625rem solid $border;
     color: $text-secondary;
     background: $bg-card;
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: border-color $t-fast, color $t-fast, background $t-fast;
+
+    &:hover {
+      border-color: $accent-amber;
+      color: $accent-amber;
+      background: rgba(37, 99, 235, 0.04);
+    }
 
     svg, .icon { color: $text-muted; }
   }
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+
+  &--center {
+    text-align: center;
+    justify-content: center;
+    margin-bottom: 3rem;
+
+    .section-header__sub {
+      max-width: 35rem;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+
+  &__title {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.5rem;
+  }
+
+  &__sub {
+    color: $text-muted;
+    font-size: 1rem;
+  }
+}
+
+.section--topics {
+  background: $bg-secondary;
+  border-top: 0.0625rem solid $border;
+  border-bottom: 0.0625rem solid $border;
+}
+
+.section--home-posts {
+  padding-top: $sp-12;
 }
 
 @keyframes pulse {
@@ -137,7 +235,7 @@
     font-weight: $fw-semibold;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: $accent-amber;
+    color: $text-secondary; // explicit — beats .about-hero p specificity
     margin-bottom: $sp-4;
   }
 
@@ -206,18 +304,21 @@
     a {
       display: flex;
       align-items: center;
+      justify-content: center;
       gap: $sp-3;
-      padding: $sp-3;
+      padding: $sp-3 $sp-4;
       border-radius: $radius-md;
       font-size: $fs-sm;
-      color: $text-secondary;
-      background: $bg-secondary;
-      border: 0.0625rem solid $border;
+      font-weight: $fw-semibold;
+      color: $text-primary;
+      background: transparent;
+      border: 0.09375rem solid $border;
       transition: all $t-fast;
 
       &:hover {
-        border-color: $border-light;
+        border-color: $accent-amber;
         color: $accent-amber;
+        background: rgba(37, 99, 235, 0.04);
       }
 
       svg { flex-shrink: 0; }
@@ -316,6 +417,115 @@
 // ============================================================================
 // CONTACT PAGE
 // ============================================================================
+
+
+.contact-panel {
+  max-width: 35rem;
+  margin: 0 auto;
+
+  &__intro {
+    color: $text-secondary;
+    font-size: 1.0625rem;
+    line-height: 1.8;
+    margin-bottom: 3rem;
+    text-align: left;
+
+    @media (min-width: $bp-sm) {
+      text-align: center;
+    }
+  }
+
+  &__links {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
+
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.125rem 1.5rem;
+  background: $bg-card;
+  border: 0.0625rem solid $border;
+  border-radius: 0.75rem;
+  text-decoration: none;
+  transition: border-color $t-fast;
+
+  &:hover { border-color: $accent-amber; }
+
+  &__icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    &--linkedin { background: rgba(37, 99, 235, 0.08); }
+    &--github { background: rgba(15, 23, 42, 0.06); }
+  }
+
+  &__text { text-align: left; }
+
+  &__title {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: $text-primary;
+  }
+
+  &__sub {
+    font-size: 0.8125rem;
+    color: $text-muted;
+  }
+
+  &__arrow {
+    margin-left: auto;
+    color: $text-muted;
+    flex-shrink: 0;
+  }
+}
+
+.page-hero__intro {
+  text-align: left;
+}
+
+.search-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+
+  &__label {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: $text-muted;
+    margin-bottom: 1.5rem;
+  }
+
+  &__pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: $radius-full;
+    font-size: $fs-sm;
+    font-weight: $fw-semibold;
+    color: $text-secondary;
+    background: $bg-card;
+    border: 0.0625rem solid $border;
+    text-decoration: none;
+    transition: border-color $t-fast, color $t-fast, background $t-fast;
+
+    &:hover {
+      border-color: $accent-amber;
+      color: $accent-amber;
+      background: rgba(37, 99, 235, 0.04);
+    }
+  }
+}
 
 .contact-form {
   background: $bg-card;

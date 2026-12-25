@@ -43,7 +43,7 @@
     </h2>
 
     <p class="post-card__excerpt">
-      {{ post.excerpt | strip_html | truncatewords: 40 }}
+      {{ post.excerpt | default: post.content | strip_html | strip_newlines | truncate: 280, "" }}
     </p>
 
     <div class="post-card__footer">

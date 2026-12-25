@@ -23,7 +23,7 @@ permalink: /search/
         type="search"
         id="search-input"
         class="search-box__input"
-        placeholder="Search posts… (e.g. Terraform, multi-cloud, SRE)"
+        placeholder="Search posts..."
         autocomplete="off"
         autofocus
         aria-label="Search posts"
@@ -43,11 +43,11 @@ permalink: /search/
 
     <!-- Browse suggestions when no search yet -->
     <div id="search-default">
-      <h3 style="font-size:1.125rem;font-weight:600;color:#94a3b8;margin-bottom:1.5rem;">Or browse by topic</h3>
-      <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
-        {% assign all_categories = "Cloud Architecture,Infrastructure Ops,Technology Leadership,DevOps,FinOps,Security" | split: "," %}
+      <h3 class="search-topics__label">Or browse by topic</h3>
+      <div class="search-topics">
+        {% assign all_categories = "Cloud Architecture,Microsoft 365,Infrastructure Ops,Technology Leadership,FinOps,Security,AI & Automation" | split: "," %}
         {% for cat in all_categories %}
-        <a href="{{ site.baseurl }}/categories/#{{ cat | slugify }}" class="tag tag--blue">{{ cat }}</a>
+        <a href="{{ site.baseurl }}/categories/#{{ cat | slugify }}" class="search-topics__pill">{{ cat }}</a>
         {% endfor %}
       </div>
     </div>
