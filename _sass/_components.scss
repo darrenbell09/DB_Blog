@@ -197,14 +197,18 @@
   }
 }
 
-// Featured post (larger card)
+// Featured post (spans 2 cols on wide grids; title stays proportional)
 .post-card--featured {
   grid-column: span 2;
 
-  @media (max-width: $bp-lg) { grid-column: span 1; }
+  .post-card__title { font-size: $fs-xl; }
 
-  .post-card__title { font-size: $fs-2xl; }
   .post-card__excerpt { -webkit-line-clamp: 3; }
+
+  @media (max-width: $bp-lg) {
+    grid-column: span 1;
+    .post-card__title { font-size: $fs-lg; }
+  }
 }
 
 // ============================================================================
