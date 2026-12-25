@@ -100,6 +100,22 @@
       justify-content: center;
       text-align: center;
       min-width: 0;
+
+      // Keep the arrow from collapsing under equal-width mobile CTAs
+      svg {
+        flex-shrink: 0;
+        width: 1rem;
+        height: 1rem;
+      }
+    }
+
+    // Narrow phones: tighten padding so label + arrow stay centered & visible
+    @media (max-width: ($bp-sm - 1px)) {
+      .btn--lg {
+        padding-left: $sp-4;
+        padding-right: $sp-4;
+        gap: $sp-2;
+      }
     }
 
     @media (min-width: $bp-sm) {
@@ -121,6 +137,19 @@
     scrollbar-width: none;
     margin: 0 (-$sp-4);
     padding: 0 $sp-4 0.25rem;
+    // Soft right-edge fade so the hard clip reads as a scroll affordance
+    -webkit-mask-image: linear-gradient(
+      to right,
+      #000 0%,
+      #000 calc(100% - 3.5rem),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      #000 0%,
+      #000 calc(100% - 3.5rem),
+      transparent 100%
+    );
 
     &::-webkit-scrollbar { display: none; }
 
@@ -130,6 +159,8 @@
       margin: 0;
       padding: 0;
       gap: $sp-3;
+      -webkit-mask-image: none;
+      mask-image: none;
     }
   }
 
