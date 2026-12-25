@@ -155,12 +155,17 @@
     font-size: $fs-sm;
     color: $text-secondary;
     line-height: 1.7;
-    flex: 1;
+    // Avoid flex:1 — it can defeat -webkit-line-clamp and leak a 4th line
+    flex: 0 0 auto;
     margin-bottom: $sp-5;
+    // Clean 3-line clamp — no Liquid ellipsis (avoids "...." on tablet)
     display: -webkit-box;
     -webkit-line-clamp: 3;
+    line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
+    text-overflow: ellipsis;
+    max-height: calc(1.7em * 3);
   }
 
   &__footer {
@@ -198,7 +203,7 @@
   @media (max-width: $bp-lg) { grid-column: span 1; }
 
   .post-card__title { font-size: $fs-2xl; }
-  .post-card__excerpt { -webkit-line-clamp: 4; }
+  .post-card__excerpt { -webkit-line-clamp: 3; }
 }
 
 // ============================================================================
@@ -461,7 +466,8 @@
 
   &__count {
     font-size: $fs-xs;
-    color: $text-muted;
+    font-weight: $fw-semibold;
+    color: $text-secondary;
     background: $bg-secondary;
     padding: $sp-1 $sp-3;
     border-radius: $radius-full;
@@ -472,10 +478,10 @@
     padding: 0;
 
     li {
-      margin-bottom: $sp-2;
-      padding-bottom: $sp-2;
+      margin-bottom: 0;
+      padding: 0;
       border-bottom: 0.0625rem solid $border;
-      &:last-child { border-bottom: none; margin-bottom: 0; }
+      &:last-child { border-bottom: none; }
     }
 
     a {
@@ -485,12 +491,14 @@
       justify-content: space-between;
       align-items: center;
       gap: $sp-4;
+      padding: 0.75rem 0; // comfortable tap target on mobile
+      min-height: 2.75rem;
       &:hover { color: $accent-amber; }
     }
 
     .post-date {
       font-size: $fs-xs;
-      color: $text-muted;
+      color: $text-secondary;
       white-space: nowrap;
       flex-shrink: 0;
     }

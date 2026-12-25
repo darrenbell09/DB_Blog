@@ -22,13 +22,13 @@
   }
 
   &__title {
-    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-size: clamp(2rem, 5vw, 3.25rem);
     font-weight: $fw-extrabold;
     line-height: 1.15;
     letter-spacing: -0.03em;
     color: $text-primary;
     margin-bottom: $sp-6;
-    max-width: 50rem;
+    max-width: none; // constrained by reading column container
   }
 
   &__meta {
@@ -88,7 +88,7 @@
     font-family: $font-serif;
     font-size: $fs-md;
     line-height: 1.85;
-    color: $text-secondary;
+    color: $text-body;
 
     // Headings revert to sans — creates contrast with serif body
     h2, h3, h4 { font-family: $font-sans; }

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "About Darren Bell"
-description: "IT Director with 10+ years building secure, cost-efficient technology operations in healthcare and managed services. Microsoft 365, Azure, and IT leadership."
+description: "IT director by day, building practical M365, AI, automation, and open-source IT tools at night."
 permalink: /about/
 ---
 
@@ -10,21 +10,22 @@ permalink: /about/
   <div class="container">
     <div class="about-hero__inner">
       <div>
-        <p class="about-hero__role">IT Director · Microsoft 365 &amp; Azure · Healthcare IT</p>
-        <h1>Building operations that are<br>resilient, compliant, and cost-efficient</h1>
+        <p class="about-hero__role">IT Director · Microsoft 365 &amp; Azure · Builder</p>
+        <h1>IT director by day.<br>Building tools at night.</h1>
         <p>
-          I'm an IT Director with 10+ years designing and operating enterprise IT infrastructure
-          across healthcare, managed services, and regulated industries. My work sits at the intersection
-          of cloud architecture, operational discipline, and business outcomes — building systems that
-          don't just work, but that the organization can actually rely on.
+          I'm an IT Director who spends the day running technology operations —
+          Microsoft&nbsp;365, Azure, identity, and the operational discipline it takes
+          to keep things reliable. At night I build software and open-source IT tools
+          for the problems I actually see at work.
         </p>
         <p>
-          This blog is where I share what I've learned from real deployments, real cost battles,
-          and real compliance requirements — from someone doing the work.
+          This blog is where I write about that work: practical M365 and cloud architecture,
+          AI&nbsp;&amp;&nbsp;automation that sticks, and what I've learned building my own tools
+          with AI in the loop.
         </p>
         <div style="display:flex;gap:1rem;flex-wrap:wrap;">
           <a href="{{ site.baseurl }}/contact/" class="btn btn--primary">Get in Touch</a>
-          <a href="{{ site.author.linkedin }}" target="_blank" rel="noopener" class="btn btn--secondary">LinkedIn Profile →</a>
+          <a href="{{ site.baseurl }}/blog/" class="btn btn--secondary">Read the Blog →</a>
         </div>
       </div>
 
@@ -39,6 +40,12 @@ permalink: /about/
           <a href="{{ site.author.linkedin }}" target="_blank" rel="noopener">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
             LinkedIn
+          </a>
+          {% endif %}
+          {% if site.author.github %}
+          <a href="{{ site.author.github }}" target="_blank" rel="noopener">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            GitHub
           </a>
           {% endif %}
         </div>
@@ -108,13 +115,20 @@ permalink: /about/
           operational mandate — not a one-time optimization project.
         </p>
 
+        <h3>Building My Own IT Tools</h3>
+        <p>
+          Outside of the day job I build open-source and practical IT tooling for problems
+          I hit in real operations — with AI as part of the toolkit, and a quality bar I'd
+          expect from any vendor I buy from. Version control, test environments, least privilege,
+          and release discipline aren't optional just because it's nights-and-weekends work.
+        </p>
+
         <h3>Healthcare IT &amp; HIPAA Compliance</h3>
         <p>
-          Six years operating IT in a healthcare environment gives you a clear view of what
-          regulated-environment operations actually requires: audit readiness, vendor management
-          under Business Associate Agreements, uptime that directly affects patient care, and a
-          compliance posture that holds up when the auditors arrive. I've built and maintained
-          that posture.
+          Operating IT in healthcare gives you a clear view of what regulated-environment
+          operations actually requires: audit readiness, vendor management under Business
+          Associate Agreements, uptime that directly affects care delivery, and a compliance
+          posture that holds up when the auditors arrive.
         </p>
 
         <h3>Cloud Cost Optimization</h3>
@@ -130,15 +144,13 @@ permalink: /about/
           There's no shortage of cloud vendor content, certification study guides, and
           conference-polished success stories. What's harder to find is someone writing
           honestly about what it actually takes to run compliant, cost-efficient technology
-          operations at an enterprise level — the budget battles, the compliance pressures,
-          the stakeholder communication, the decisions that look obvious in hindsight but
-          weren't at the time.
+          operations — and to build the tools that make that work easier.
         </p>
         <p>
           I operate at the intersection of technical depth and business accountability —
           owning budgets, driving measurable cost outcomes, making compliance calls, and
           building teams that outlast any individual. This blog is where I think in public
-          about what operational leadership at scale actually requires.
+          about what operational leadership — and building your own tools — actually requires.
         </p>
         <p>
           If you're a cloud architect, IT manager, or senior engineer navigating similar
@@ -161,7 +173,7 @@ permalink: /about/
       <div style="position:sticky;top:calc(4.5rem + 2rem);">
 
         <div style="background:#ffffff;border:0.0625rem solid #e2e8f0;border-radius:1rem;padding:1.5rem;margin-bottom:1.5rem;">
-          <p style="font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:#94a3b8;margin-bottom:1rem;">Quick Links</p>
+          <p style="font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:#64748b;margin-bottom:1rem;">Quick Links</p>
           <div style="display:flex;flex-direction:column;gap:0.5rem;">
             <a href="{{ site.baseurl }}/blog/" style="font-size:0.875rem;color:#475569;display:flex;align-items:center;gap:0.5rem;padding:0.5rem;border-radius:0.5rem;transition:all 0.15s;" onmouseover="this.style.color='#2563eb'" onmouseout="this.style.color='#475569'">
               All Blog Posts
@@ -177,16 +189,21 @@ permalink: /about/
               LinkedIn Profile ↗
             </a>
             {% endif %}
+            {% if site.author.github %}
+            <a href="{{ site.author.github }}" target="_blank" rel="noopener" style="font-size:0.875rem;color:#475569;display:flex;align-items:center;gap:0.5rem;padding:0.5rem;border-radius:0.5rem;transition:all 0.15s;" onmouseover="this.style.color='#2563eb'" onmouseout="this.style.color='#475569'">
+              GitHub ↗
+            </a>
+            {% endif %}
           </div>
         </div>
 
         <!-- Recent posts -->
         <div style="background:#ffffff;border:0.0625rem solid #e2e8f0;border-radius:1rem;padding:1.5rem;">
-          <p style="font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:#94a3b8;margin-bottom:1rem;">Recent Posts</p>
+          <p style="font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:#64748b;margin-bottom:1rem;">Recent Posts</p>
           {% for post in site.posts limit: 5 %}
           <div style="margin-bottom:0.75rem;padding-bottom:0.75rem;border-bottom:0.0625rem solid #e2e8f0;">
             <a href="{{ post.url | prepend: site.baseurl }}" style="font-size:0.8125rem;color:#475569;line-height:1.4;display:block;" onmouseover="this.style.color='#2563eb'" onmouseout="this.style.color='#475569'">{{ post.title }}</a>
-            <span style="font-size:0.7rem;color:#94a3b8;">{{ post.date | date: "%b %Y" }}</span>
+            <span style="font-size:0.7rem;color:#64748b;">{{ post.date | date: "%b %Y" }}</span>
           </div>
           {% endfor %}
         </div>
