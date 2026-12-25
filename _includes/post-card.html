@@ -43,7 +43,27 @@
     </h2>
 
     <p class="post-card__excerpt">
-      {{ post.excerpt | default: post.content | strip_html | strip_newlines | truncate: 280, "" }}
+      {%- assign excerpt_source = post.excerpt | default: post.content | strip_html | strip_newlines | strip -%}
+      {%- comment -%}
+        Truncate on a word boundary, then append a single ellipsis. Strip any
+        trailing sentence punctuation so a period never meets the ellipsis
+        (avoids the "...." artifact under CSS line-clamp).
+      {%- endcomment -%}
+      {%- assign excerpt_clipped = excerpt_source | truncatewords: 40, "" | strip -%}
+      {%- if excerpt_clipped != excerpt_source -%}
+        {%- assign excerpt_clipped = excerpt_clipped
+          | append: "…"
+          | replace: ".…", "…"
+          | replace: "!…", "…"
+          | replace: "?…", "…"
+          | replace: ",…", "…"
+          | replace: ";…", "…"
+          | replace: ":…", "…"
+          | replace: "....", "…"
+          | replace: "...", "…"
+        -%}
+      {%- endif -%}
+      {{ excerpt_clipped }}
     </p>
 
     <div class="post-card__footer">

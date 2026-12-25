@@ -158,13 +158,14 @@
     // Avoid flex:1 — it can defeat -webkit-line-clamp and leak a 4th line
     flex: 0 0 auto;
     margin-bottom: $sp-5;
-    // Clean 3-line clamp — no Liquid ellipsis (avoids "...." on tablet)
+    // Safety clamp; primary ellipsis comes from Liquid (period-safe).
+    // Use clip — not ellipsis — so CSS never paints a 4th dot after a period.
     display: -webkit-box;
     -webkit-line-clamp: 3;
     line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
-    text-overflow: ellipsis;
+    text-overflow: clip;
     max-height: calc(1.7em * 3);
   }
 
